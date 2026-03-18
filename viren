@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIREN | Creator Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono&display=swap');
+
+        body {
+            background: #050505;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الزجاج المتجمد */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            transition: 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(255, 0, 0, 0.3);
+            background: rgba(255, 0, 0, 0.01);
+        }
+
+        /* تأثير الدخان النيون تحت الأرقام */
+        .stat-glow {
+            position: relative;
+        }
+        .stat-glow::after {
+            content: '';
+            position: absolute;
+            bottom: -10px; left: 0;
+            width: 50px; height: 10px;
+            background: #ff0000;
+            filter: blur(15px);
+            opacity: 0.3;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #ff0000; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+
+    <aside class="w-64 border-r border-white/5 p-8 hidden md:block">
+        <div class="text-2xl font-bold mb-12 text-red-600 mono tracking-tighter">VIREN_OS</div>
+        <nav class="space-y-6 text-sm uppercase tracking-widest text-gray-500">
+            <a href="#" class="block text-white hover:text-red-500 transition">Dashboard</a>
+            <a href="#" class="block hover:text-red-500 transition">My Vault</a>
+            <a href="#" class="block hover:text-red-500 transition">Analytics</a>
+            <a href="#" class="block hover:text-red-500 transition">Settings</a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-8">
+        
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold tracking-tight">Creator_Studio <span class="text-red-600 text-sm mono">v2.6</span></h1>
+                <p class="text-gray-500 text-sm">Welcome back, Reda. Your system is optimal.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="text-xs text-gray-500 uppercase">Balance</p>
+                    <p class="mono text-red-500">$2,450.00</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-red-600 to-zinc-800 border border-white/10"></div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="glass-panel p-6">
+                <p class="text-xs uppercase text-gray-500 mb-2">Total Executions</p>
+                <h2 class="text-4xl font-bold mono stat-glow">142</h2>
+            </div>
+            <div class="glass-panel p-6">
+                <p class="text-xs uppercase text-gray-500 mb-2">Revenue (30d)</p>
+                <h2 class="text-4xl font-bold mono stat-glow">$892.50</h2>
+            </div>
+            <div class="glass-panel p-6 border-red-900/50">
+                <p class="text-xs uppercase text-gray-500 mb-2">System Status</p>
+                <h2 class="text-xl font-bold text-green-500 mono flex items-center">
+                    <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span> DECENTRALIZED
+                </h2>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-panel p-6">
+                <h3 class="text-sm uppercase mb-6 tracking-widest text-gray-400">Execution Flux</h3>
+                <canvas id="revenueChart" height="200"></canvas>
+            </div>
+
+            <div class="glass-panel p-6 border-dashed border-2 border-white/10 flex flex-col justify-center items-center group cursor-pointer hover:border-red-500/50">
+                <div class="w-12 h-12 mb-4 text-gray-500 group-hover:text-red-500 transition duration-500">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                </div>
+                <p class="text-sm uppercase tracking-widest font-light text-gray-400">Drag Digital Asset to Deploy</p>
+                <p class="text-[10px] text-gray-600 mt-2 mono">Support: .PSD, .OBJ, .MP4, .ZIP</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // إعداد الرسم البياني بتصميم نظيف ونيون
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(255, 0, 0, 0.2)');
+        gradient.addColorStop(1, 'rgba(255, 0, 0, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['01', '05', '10', '15', '20', '25', '30'],
+                datasets: [{
+                    label: 'Sales',
+                    data: [12, 19, 15, 25, 22, 30, 45],
+                    borderColor: '#ff0000',
+                    borderWidth: 2,
+                    fill: true,
+                    backgroundColor: gradient,
+                    tension: 0.4,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#444' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#444' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
